@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090910">
+<link rel="manifest" href="manifest.json">
+<title>School Premium</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #08080e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 5px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #a879ff;
+}
+
+.subtitle { color: #999; }
+
+.card {
+  background: linear-gradient(145deg,#191923,#101017);
+  border: 1px solid #333044;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+h2 { font-size: 19px; }
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(90deg,#672bd9,#974cff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.item {
+  padding: 14px;
+  background: #20202b;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  margin-top: 35px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 SCHOOL PREMIUM</header>
+<p class="subtitle">Твой школьный дневник</p>
+
+<div class="card">
+  <h2>👋 Добро пожаловать!</h2>
+  <p>Все школьные дела в одном месте.</p>
+  <button onclick="openDiary()">
+    Войти через Госуслуги
+  </button>
+  <p class="subtitle">
+    Авторизация проходит на официальном сайте.
+  </p>
+</div>
+
+<div class="card">
+  <h2>📚 Расписание</h2>
+  <div class="item">Расписание — открыть дневник</div>
+  <button onclick="openDiary()">Открыть расписание</button>
+</div>
+
+<div class="card">
+  <h2>📝 Домашние задания</h2>
+  <div class="item">Домашние задания — открыть дневник</div>
+  <button onclick="openDiary()">Посмотреть задания</button>
+</div>
+
+<div class="card">
+  <h2>⭐ Оценки</h2>
+  <div class="item">Настоящие оценки доступны после входа</div>
+  <button onclick="openDiary()">Посмотреть оценки</button>
+</div>
+
+<div class="card">
+  <h2>📅 Календарь</h2>
+  <p id="today"></p>
+  <button onclick="openDiary()">Открыть дневник</button>
+</div>
+
+<div class="card">
+  <h2>📊 Успеваемость</h2>
+  <p>Статистика доступна в электронном дневнике.</p>
+  <button onclick="openDiary()">Моя успеваемость</button>
+</div>
+
+<footer>
+  SCHOOL PREMIUM • Версия 1.0
+</footer>
+
+<script>
+function openDiary() {
+  window.location.href =
+    "https://eschool.gov45.ru/";
+}
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("ru-RU", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script>
+
+</body>
+</html>
