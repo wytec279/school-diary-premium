@@ -1,0 +1,12 @@
+{
+  "name": "School Premium — школьный дневник",
+  "short_name": "Дневник",
+  "description": "Электронный школьный дневник",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090910",
+  "theme_color": "#090910",
+  "icons": []
+}
